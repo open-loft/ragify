@@ -67,7 +67,7 @@ type Config = {
   QDRANT_TIMEOUT_MS: number;
   CHUNK_MAX_TOKENS: number;
   CHUNK_OVERLAP_TOKENS: number;
-  CHUNKING_MODE: "sentence" | "paragraph";
+  CHUNKING_MODE: "token" | "paragraph" | "hybrid";
   QDRANT_COLLECTION_NAME: string;
   QDRANT_PAYLOAD_TEXT_MAX_CHARS: number;
 };
@@ -198,7 +198,11 @@ const config: Config = {
     0,
     4000
   ),
-  CHUNKING_MODE: process.env.CHUNKING_MODE === "paragraph" ? "paragraph" : "sentence",
+  CHUNKING_MODE: (["token", "paragraph", "hybrid"].includes(
+    process.env.CHUNKING_MODE ?? ""
+  )
+    ? process.env.CHUNKING_MODE
+    : "token") as "token" | "paragraph" | "hybrid",
   QDRANT_COLLECTION_NAME: process.env.QDRANT_COLLECTION_NAME || "default",
   QDRANT_PAYLOAD_TEXT_MAX_CHARS: parseNumber(
     process.env.QDRANT_PAYLOAD_TEXT_MAX_CHARS,
