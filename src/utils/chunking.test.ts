@@ -11,7 +11,7 @@ test("splitIntoChunksByTokens keeps chunk sizes within the requested token limit
   const chunks = splitIntoChunksByTokens(text, {
     maxTokens: 30,
     overlapTokens: 5,
-    mode: "sentence",
+    mode: "token", // changed from "sentence"
   });
 
   assert.ok(chunks.length > 1);
@@ -36,4 +36,21 @@ test("splitIntoChunksByTokens supports paragraph-aware chunking", () => {
   assert.ok(chunks.length >= 2);
   assert.ok(chunks.some((chunk) => chunk.includes("Paragraph one")));
   assert.ok(chunks.some((chunk) => chunk.includes("Paragraph three")));
+});
+test("splitIntoChunksByTokens hybrid mode respects paragraph then sentence boundaries", () => {
+  const text = [
+    "First paragraph has one idea. It continues here. And ends here.",
+    "Second paragraph is short.",
+    "Third paragraph has more detail. It spans multiple sentences. Each one adds context.",
+  ].join("\n\n");
+
+  const chunks = splitIntoChunksByTokens(text, {
+    maxTokens: 20,
+    overlapTokens: 0,
+    mode: "hybrid",
+  });
+
+  assert.ok(chunks.length >= 2);
+  assert.ok(chunks.some((chunk) => chunk.includes("First paragraph")));
+  assert.ok(chunks.some((chunk) => chunk.includes("Second paragraph")));
 });

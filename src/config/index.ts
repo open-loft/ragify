@@ -67,7 +67,7 @@ type Config = {
   QDRANT_TIMEOUT_MS: number;
   CHUNK_MAX_TOKENS: number;
   CHUNK_OVERLAP_TOKENS: number;
-  CHUNKING_MODE: "sentence" | "paragraph";
+  CHUNKING_MODE: "token" | "paragraph" | "hybrid";
   QDRANT_COLLECTION_NAME: string;
   QDRANT_PAYLOAD_TEXT_MAX_CHARS: number;
 };
